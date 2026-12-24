@@ -2,12 +2,12 @@
 \begin{table}[H]
 \centering
 \scriptsize
-\caption{Probe-gated \wait{} on all drafts, half of them contradicted (paper Table~4, 50\% errors). Flag.: share of drafts flagged. Differences are gated minus always, in points, with 95\% family-bootstrap intervals. Tokens: mean generated tokens per draft for plain / always / gated.}
+\caption{Probe-gated recheck with half of the drafts contradicted.}
 \label{tab:gate}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
-Model & Flag. & Plain & Always & Gated & $\Delta$acc. & Ret.\ always & Ret.\ gated & $\Delta$ret. & Tokens \\
+Model & Flagged & Acc., plain & Acc., always & Acc., gated & $\Delta$ accuracy & Ret., always & Ret., gated & $\Delta$ retention & Tokens \\
 \midrule
 Qwen3-VL 2B & 49.5 & 65.1 & 88.3 & 83.0 & $-$5.2 {\scriptsize[$-$7.0, $-$3.3]} & 90.1 & 80.2 & $-$9.9 {\scriptsize[$-$13.2, $-$6.2]} & 39/115/89 \\
 Qwen3-VL 4B & 49.9 & 74.7 & 99.5 & 99.1 & $-$0.4 {\scriptsize[$-$0.7, $-$0.1]} & 99.9 & 99.2 & $-$0.7 {\scriptsize[$-$1.4, $-$0.1]} & 64/107/94 \\
@@ -25,12 +25,12 @@ Pixtral 12B & 49.2 & 58.2 & 93.1 & 96.0 & $+$2.9 {\scriptsize[1.9, 3.9]} & 92.9 
 \begin{table}[H]
 \centering
 \scriptsize
-\caption{Gating at realistic error rates (paper Table~4, 5\% errors, and \S6): drafts reweighted so that 5\% or 10\% are contradicted (\texttt{analysis/gate\_error\_rates.py}). Accuracy (\%), gated minus always in points with 95\% family-bootstrap interval, share of drafts flagged, precision of the flags (\%), and extra generated tokens per draft over plain.}
+\caption{Probe-gated recheck with 5\% or 10\% of the drafts contradicted.}
 \label{tab:prevalence}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}llrrrrrrrr@{}}
 \toprule
-Model & Errors & Plain & Always & Gated & Gated $-$ always & Flag. & Prec. & Extra, always & Extra, gated \\
+Model & $\pi$ & Plain & Always & Gated & Gated $-$ always & Flagged & Precision & Extra tokens, always & Extra tokens, gated \\
 \midrule
 Qwen3-VL 2B & 5\% & 78.9 & 89.9 & 80.5 & $-$9.4 {\scriptsize[$-$12.8, $-$6.3]} & 5.2 & 95.9 & 53.0 & 5.1 \\
  & 10\% & 77.4 & 89.7 & 80.8 & $-$9.0 {\scriptsize[$-$12.2, $-$6.0]} & 10.1 & 98.0 & 55.6 & 10.2 \\
@@ -56,12 +56,12 @@ Pixtral 12B & 5\% & 95.1 & 92.9 & 98.9 & $+$6.0 {\scriptsize[4.2, 7.8]} & 4.9 & 
 \begin{table}[H]
 \centering
 \footnotesize
-\caption{Likelihood gate (paper Table~4, NLL, and \S6): \wait{} where the NLL of the edited values exceeds an out-of-fold threshold that flags 1\% of supported drafts (\texttt{analysis/gate\_likelihood.py}). TPR and FPR of the flags (\%), accuracy (\%) at 50\% and 5\% errors, the probe gate at 5\% for comparison, precision at 5\%, and extra tokens per draft at 5\%.}
+\caption{Likelihood-gated recheck.}
 \label{tab:nll-gate}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Model & TPR & FPR & Acc.\ 50\% & Acc.\ 5\% & Probe gate 5\% & Prec.\ 5\% & Extra tok. \\
+Model & TPR & FPR & Acc., 50\% & Acc., 5\% & Probe gate, 5\% & Precision, 5\% & Extra tokens, 5\% \\
 \midrule
 Qwen3-VL 2B & 100.0 & 0.34 & 83.4 & 80.7 & 80.5 & 94.0 & 5.3 \\
 Qwen3-VL 4B & 100.0 & 0.00 & 99.1 & 99.2 & 99.2 & 100.0 & 3.0 \\

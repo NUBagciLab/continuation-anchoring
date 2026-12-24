@@ -2,12 +2,12 @@
 \begin{table}[H]
 \centering
 \scriptsize
-\caption{Output-level detection, own continue (paper \S4). NLL: negative log-likelihood of the two edited values as written, one forward pass with the chart; AUROC for contradicted versus supported drafts with 95\% family-bootstrap intervals, on labeled charts and on unlabeled renders of the same charts. C/K: AUROC for contradicted drafts that the model corrects versus keeps (labeled). TPR: share of contradicted drafts flagged at an out-of-fold threshold that flags 1\% of supported drafts. Probe: last-token probe at two-thirds depth fitted on unlabeled charts, and the labeled probe applied to them.}
+\caption{Detection of contradicted drafts in own continue by the likelihood and by the probe.}
 \label{tab:detect}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-Model & Fam. & NLL, labeled & NLL, unlabeled & C/K & TPR lab. & TPR unl. & Probe unl. & Lab.$\to$unl. \\
+Model & Families & NLL, labeled & NLL, unlabeled & Corr.\ vs.\ kept & TPR, labeled & TPR, unlabeled & Probe, unlabeled & Labeled $\to$ unlabeled \\
 \midrule
 Qwen3-VL 2B & 445 & 1.000 {\scriptsize[1.000, 1.000]} & 0.976 {\scriptsize[0.968, 0.982]} & 0.52 & 100.0 & 77.8 & 0.842 & 0.745 \\
 Qwen3-VL 4B & 498 & 1.000 {\scriptsize[1.000, 1.000]} & 0.980 {\scriptsize[0.974, 0.986]} & 0.62 & 100.0 & 79.5 & 0.896 & 0.830 \\

@@ -2,12 +2,12 @@
 \begin{table}[H]
 \centering
 \scriptsize
-\caption{Last-token contradiction probe, own continue (paper \S4, Figure~2). Best: highest out-of-fold AUROC and its decoder state. Gate: AUROC at two-thirds depth. $\geq$0.95: first relative depth with AUROC $\geq$0.95. Controls: maximum over depths of the draft-only, image-only, random-label and no-image probes. Flagged: share of contradicted drafts the gate flags, for drafts that the model keeps and corrects. K/C: AUROC of the probe score for kept versus corrected drafts.}
+\caption{Last-token linear probe of the contradiction in own continue.}
 \label{tab:probe}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-Model & Layers & Best & Gate & $\geq$0.95 & Controls & Flag. kept & Flag. corrected & K/C \\
+Model & Layers & Best layer & Gate layer & Depth, $\geq$0.95 & Controls & Kept, flagged & Corr., flagged & Kept vs.\ corr. \\
 \midrule
 Qwen3-VL 2B & 28 & 1.0000 (L23) & 0.9997 & 14\% & 0.54 & 98.4 & 99.3 & 0.46 \\
 Qwen3-VL 4B & 36 & 1.0000 (L36) & 1.0000 & 14\% & 0.55 & 99.6 & 100.0 & 0.45 \\

@@ -2,12 +2,12 @@
 \begin{table}[H]
 \centering
 \scriptsize
-\caption{The models' own misreadings of unlabeled charts (paper \S9). A trace is a natural error when it lists every period the question needs, some readings are wrong and the implied answer is wrong; it is cut after the last misread line. Recovery (\%) of these drafts in own continue, the user turn and with \wait{}; retention (\%) of correct drafts; \wait{} $-$ own in points with 95\% family-bootstrap interval.}
+\caption{Recovery and retention (\%) on the models' own misreadings of unlabeled charts.}
 \label{tab:natural}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-Model & Drafts & Fam. & Own & User & \wait{} & Ret.\ own & Ret.\ \wait{} & \wait{} $-$ own \\
+Model & Drafts & Families & Rec., own & Rec., user & Rec., \wait{} & Ret., own & Ret., \wait{} & \wait{} $-$ own \\
 \midrule
 Qwen3-VL 4B & 238 & 149 & 2.9 & 1.7 & 4.6 & 99.0 & 88.3 & $+$1.7 {\scriptsize[$-$1.7, 5.1]} \\
 Qwen3-VL 8B & 191 & 115 & 2.1 & 1.6 & 5.8 & 99.0 & 90.7 & $+$3.7 {\scriptsize[0.5, 7.3]} \\
@@ -20,7 +20,7 @@ Qwen2.5-VL 7B & 203 & 123 & 4.9 & 0.0 & 3.5 & 88.0 & 87.3 & $-$1.5 {\scriptsize[
 \begin{table}[H]
 \centering
 \scriptsize
-\caption{Detecting natural misreadings: AUROC with 95\% family-bootstrap intervals for the NLL of the needed values and the last-token probe at two-thirds depth, pooled and within bar and line charts (\texttt{analysis/natural\_by\_chart.py}). Drafts: contradicted/supported for bar / line / pie. Pooled scores mix detection with chart type, since contradicted drafts are mostly pie charts and supported ones never are; the paper cites the within-bar NLL AUROC. --: one class is empty.}
+\caption{Detection of the models' own misreadings of unlabeled charts (AUROC).}
 \label{tab:natdetect}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}llrrrrrr@{}}
