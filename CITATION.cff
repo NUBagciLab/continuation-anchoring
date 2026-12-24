@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use this code or data, please cite the paper.
+title: "Continuation Anchoring: Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag"
+type: software
+license: MIT
+repository-code: https://github.com/NUBagciLab/continuation-anchoring
+authors:
+  - {given-names: Rishi, family-names: Ahuja, orcid: "https://orcid.org/0009-0000-3403-010X"}
+  - {given-names: Zhixiang, family-names: Wang, orcid: "https://orcid.org/0000-0002-4778-7539"}
+  - {given-names: Ulas, family-names: Bagci, orcid: "https://orcid.org/0000-0001-7379-6829"}
+preferred-citation:
+  type: conference-paper
+  title: "Continuation Anchoring: Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag"
+  authors:
+    - {given-names: Rishi, family-names: Ahuja, orcid: "https://orcid.org/0009-0000-3403-010X"}
+    - {given-names: Zhixiang, family-names: Wang, orcid: "https://orcid.org/0000-0002-4778-7539"}
+    - {given-names: Ulas, family-names: Bagci, orcid: "https://orcid.org/0000-0001-7379-6829"}
+  collection-title: Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM '27)
+  conference:
+    name: WSDM '27
+    city: Hong Kong
+    date-start: 2027-02-15
+    date-end: 2027-02-19
+  publisher:
+    name: ACM
+  year: 2027
+  doi: 10.1145/3862322.3877461

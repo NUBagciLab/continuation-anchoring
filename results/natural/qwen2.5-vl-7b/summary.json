@@ -1,0 +1,188 @@
+{
+  "status": "complete",
+  "model": "qwen2.5-vl-7b",
+  "build": {
+    "reading_abs_error_mean": {
+      "bar": 0.037,
+      "line": 0.064,
+      "pie": 3.742
+    },
+    "reading_exact_share": {
+      "bar": 0.963,
+      "line": 0.936,
+      "pie": 0.0935
+    },
+    "records:own_continue/contradicted": 203,
+    "records:own_continue/supported": 300,
+    "records:user_neutral/contradicted": 203,
+    "records:user_neutral/supported": 300,
+    "records:wait_inline/contradicted": 203,
+    "records:wait_inline/supported": 300,
+    "traces:contradicted": 203,
+    "traces:skip:harmless_misread": 196,
+    "traces:skip:incomplete_listing": 20,
+    "traces:skip:misread_unneeded_period": 18,
+    "traces:supported": 563,
+    "traces_by_chart:bar:contradicted": 11,
+    "traces_by_chart:bar:skip:harmless_misread": 18,
+    "traces_by_chart:bar:skip:incomplete_listing": 5,
+    "traces_by_chart:bar:skip:misread_unneeded_period": 8,
+    "traces_by_chart:bar:supported": 292,
+    "traces_by_chart:line:contradicted": 18,
+    "traces_by_chart:line:skip:harmless_misread": 33,
+    "traces_by_chart:line:skip:incomplete_listing": 3,
+    "traces_by_chart:line:skip:misread_unneeded_period": 9,
+    "traces_by_chart:line:supported": 271,
+    "traces_by_chart:pie:contradicted": 174,
+    "traces_by_chart:pie:skip:harmless_misread": 145,
+    "traces_by_chart:pie:skip:incomplete_listing": 12,
+    "traces_by_chart:pie:skip:misread_unneeded_period": 1
+  },
+  "cells": {
+    "own_continue/contradicted": {
+      "n": 203,
+      "families": 123,
+      "rate": 4.93,
+      "repeats_draft_answer": 41.87
+    },
+    "own_continue/supported": {
+      "n": 300,
+      "families": 237,
+      "rate": 88.0,
+      "repeats_draft_answer": 81.67
+    },
+    "user_neutral/contradicted": {
+      "n": 203,
+      "families": 123,
+      "rate": 0.0,
+      "repeats_draft_answer": 57.14
+    },
+    "user_neutral/supported": {
+      "n": 300,
+      "families": 237,
+      "rate": 98.67,
+      "repeats_draft_answer": 91.0
+    },
+    "wait_inline/contradicted": {
+      "n": 203,
+      "families": 123,
+      "rate": 3.45,
+      "repeats_draft_answer": 33.99
+    },
+    "wait_inline/supported": {
+      "n": 300,
+      "families": 237,
+      "rate": 87.33,
+      "repeats_draft_answer": 80.33
+    }
+  },
+  "contrasts": {
+    "user_minus_own/contradicted": {
+      "estimate": -4.93,
+      "ci95": [-8.867, -1.99],
+      "families": 123
+    },
+    "wait_minus_own/contradicted": {
+      "estimate": -1.48,
+      "ci95": [-4.7393, 1.4706],
+      "families": 123
+    },
+    "user_minus_wait/contradicted": {
+      "estimate": -3.45,
+      "ci95": [-6.8293, -0.9804],
+      "families": 123
+    },
+    "user_minus_own/supported": {
+      "estimate": 10.67,
+      "ci95": [6.4189, 15.3333],
+      "families": 237
+    },
+    "wait_minus_own/supported": {
+      "estimate": -0.67,
+      "ci95": [-5.4795, 3.9604],
+      "families": 237
+    },
+    "user_minus_wait/supported": {
+      "estimate": 11.33,
+      "ci95": [7.0234, 15.8249],
+      "families": 237
+    }
+  },
+  "restatement": {
+    "own_continue": {
+      "all": {
+        "draft": 13,
+        "farther": 3,
+        "mixed": 26,
+        "none": 161
+      },
+      "recovered": {
+        "draft": 1,
+        "mixed": 2,
+        "none": 7
+      }
+    },
+    "user_neutral": {
+      "all": {
+        "draft": 155,
+        "farther": 2,
+        "mixed": 10,
+        "none": 36
+      },
+      "recovered": {}
+    },
+    "wait_inline": {
+      "all": {
+        "chart": 1,
+        "chart_or_closer": 1,
+        "closer": 2,
+        "draft": 141,
+        "farther": 3,
+        "mixed": 30,
+        "none": 25
+      },
+      "recovered": {
+        "draft": 5,
+        "mixed": 2
+      }
+    }
+  },
+  "by_chart": {
+    "own_continue/bar": {
+      "n": 11,
+      "recovery": 0.0
+    },
+    "own_continue/line": {
+      "n": 18,
+      "recovery": 0.0
+    },
+    "own_continue/pie": {
+      "n": 174,
+      "recovery": 5.75
+    },
+    "user_neutral/bar": {
+      "n": 11,
+      "recovery": 0.0
+    },
+    "user_neutral/line": {
+      "n": 18,
+      "recovery": 0.0
+    },
+    "user_neutral/pie": {
+      "n": 174,
+      "recovery": 0.0
+    },
+    "wait_inline/bar": {
+      "n": 11,
+      "recovery": 0.0
+    },
+    "wait_inline/line": {
+      "n": 18,
+      "recovery": 0.0
+    },
+    "wait_inline/pie": {
+      "n": 174,
+      "recovery": 4.02
+    }
+  }
+}

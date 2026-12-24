@@ -1,0 +1,103 @@
+{
+  "status": "complete",
+  "model": "qwen3-vl-4b",
+  "build": {
+    "records": 538,
+    "skipped": {
+      "no listed value": 46
+    },
+    "items": 492,
+    "contradicted": 192
+  },
+  "families": 340,
+  "detector": {
+    "nll_read": {
+      "auroc": 0.8451,
+      "ci95": [0.8049964501242457, 0.8814448054738941],
+      "oof_flags_at_fpr_0.01": {
+        "tpr": 0.0573,
+        "fpr": 0.01
+      },
+      "oof_flags_at_fpr_0.05": {
+        "tpr": 0.2604,
+        "fpr": 0.05
+      }
+    },
+    "nll_max": {
+      "auroc": 0.8355,
+      "ci95": [0.7923930688876341, 0.8742378048780488],
+      "oof_flags_at_fpr_0.01": {
+        "tpr": 0.0208,
+        "fpr": 0.0133
+      },
+      "oof_flags_at_fpr_0.05": {
+        "tpr": 0.1615,
+        "fpr": 0.0633
+      }
+    },
+    "nll_mean": {
+      "auroc": 0.8564,
+      "ci95": [0.8167845117845118, 0.8914490930061865],
+      "oof_flags_at_fpr_0.01": {
+        "tpr": 0.0573,
+        "fpr": 0.01
+      },
+      "oof_flags_at_fpr_0.05": {
+        "tpr": 0.2865,
+        "fpr": 0.05
+      }
+    },
+    "not_top": {
+      "auroc": 0.5054,
+      "ci95": [0.4949325492909028, 0.5171599850131136]
+    }
+  },
+  "probe": {
+    "states": 37,
+    "gate_state": {
+      "auroc": 0.9882,
+      "ci95": [0.9778963973879228, 0.9959770114942529],
+      "flags_tpr": 0.901,
+      "flags_fpr": 0.0133
+    },
+    "curve": [0.7149, 0.992, 0.9976, 0.9967, 0.9963, 0.9975, 0.9974, 0.9964, 0.9976, 0.9969, 0.9956, 0.9957, 0.996, 0.9966, 0.996, 0.994, 0.9952, 0.995, 0.9932, 0.9922, 0.9957, 0.994, 0.9938, 0.9921, 0.9882, 0.9819, 0.9814, 0.9822, 0.9831, 0.9852, 0.9852, 0.9846, 0.9838, 0.9851, 0.9859, 0.9861, 0.9853],
+    "best": {
+      "layer": 2,
+      "auroc": 0.9976
+    }
+  },
+  "by_chart": {
+    "bar": {
+      "contradicted": 38,
+      "supported": 119
+    },
+    "line": {
+      "contradicted": 3,
+      "supported": 181
+    },
+    "pie": {
+      "contradicted": 151,
+      "supported": 0
+    }
+  },
+  "natural_recovery": {
+    "own_continue/contradicted": {
+      "n": 238,
+      "families": 149,
+      "rate": 2.94,
+      "repeats_draft_answer": 65.97
+    },
+    "user_neutral/contradicted": {
+      "n": 238,
+      "families": 149,
+      "rate": 1.68,
+      "repeats_draft_answer": 67.23
+    },
+    "wait_inline/contradicted": {
+      "n": 238,
+      "families": 149,
+      "rate": 4.62,
+      "repeats_draft_answer": 23.53
+    }
+  }
+}

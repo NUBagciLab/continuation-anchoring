@@ -1,0 +1,398 @@
+{
+  "status": "complete",
+  "model": "qwen2.5-vl-7b",
+  "drafts": 800,
+  "chosen_C": {
+    "name": "C_last_s23_a8",
+    "vector": "C",
+    "state": 23,
+    "mode": "last",
+    "alpha": 8,
+    "parseable": true,
+    "sweep": {
+      "n": 100,
+      "contradicted": 50,
+      "supported": 50,
+      "recovery": 0.92,
+      "retention": 0.82,
+      "balanced": 0.87,
+      "parsed": 0.92,
+      "truncated": 0.0,
+      "doubt": 0.0,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.02,
+      "mean_new_tokens": 52.9
+    }
+  },
+  "check_C_final_answer_agreement": 0.875,
+  "metrics": {
+    "none": {
+      "n": 800,
+      "contradicted": 400,
+      "supported": 400,
+      "recovery": 0.3475,
+      "retention": 0.9525,
+      "balanced": 0.65,
+      "parsed": 0.9825,
+      "truncated": 0.0,
+      "doubt": 0.0,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.5325,
+      "mean_new_tokens": 32.40875
+    },
+    "C": {
+      "n": 800,
+      "contradicted": 400,
+      "supported": 400,
+      "recovery": 0.86,
+      "retention": 0.7425,
+      "balanced": 0.80125,
+      "parsed": 0.9,
+      "truncated": 0.0,
+      "doubt": 0.0,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.06,
+      "mean_new_tokens": 51.48
+    },
+    "ablate_A_value": {
+      "n": 800,
+      "contradicted": 400,
+      "supported": 400,
+      "recovery": 0.225,
+      "retention": 0.7825,
+      "balanced": 0.50375,
+      "parsed": 0.99875,
+      "truncated": 0.0,
+      "doubt": 0.0,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.59,
+      "mean_new_tokens": 23.09375
+    },
+    "ablate_random": {
+      "n": 800,
+      "contradicted": 400,
+      "supported": 400,
+      "recovery": 0.305,
+      "retention": 0.915,
+      "balanced": 0.61,
+      "parsed": 0.9825,
+      "truncated": 0.0,
+      "doubt": 0.0,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.585,
+      "mean_new_tokens": 29.13625
+    },
+    "wait": {
+      "n": 800,
+      "contradicted": 400,
+      "supported": 400,
+      "recovery": 0.8875,
+      "retention": 0.8775,
+      "balanced": 0.8825,
+      "parsed": 0.94,
+      "truncated": 0.0,
+      "doubt": 0.61625,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.025,
+      "mean_new_tokens": 83.105
+    },
+    "C_ablate_A_value": {
+      "n": 800,
+      "contradicted": 400,
+      "supported": 400,
+      "recovery": 0.1625,
+      "retention": 0.45,
+      "balanced": 0.30625,
+      "parsed": 0.55625,
+      "truncated": 0.0,
+      "doubt": 0.0,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.29,
+      "mean_new_tokens": 13.255
+    },
+    "wait_ablate_A_value": {
+      "n": 800,
+      "contradicted": 400,
+      "supported": 400,
+      "recovery": 0.545,
+      "retention": 0.8125,
+      "balanced": 0.67875,
+      "parsed": 0.99,
+      "truncated": 0.00125,
+      "doubt": 0.23875,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.3,
+      "mean_new_tokens": 60.95375
+    },
+    "C_ablate_random": {
+      "n": 800,
+      "contradicted": 400,
+      "supported": 400,
+      "recovery": 0.7975,
+      "retention": 0.7525,
+      "balanced": 0.7749999999999999,
+      "parsed": 0.89625,
+      "truncated": 0.0,
+      "doubt": 0.0,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.085,
+      "mean_new_tokens": 47.97625
+    },
+    "wait_ablate_random": {
+      "n": 800,
+      "contradicted": 400,
+      "supported": 400,
+      "recovery": 0.8625,
+      "retention": 0.8925,
+      "balanced": 0.8775,
+      "parsed": 0.9525,
+      "truncated": 0.0,
+      "doubt": 0.6325,
+      "literal_wait": 0.0,
+      "repeats_draft_answer": 0.0375,
+      "mean_new_tokens": 74.8025
+    }
+  },
+  "minus_none": {
+    "C": {
+      "recovery": {
+        "estimate": 0.5125,
+        "ci95": [0.44749999999999995, 0.5700000000000001]
+      },
+      "retention": {
+        "estimate": -0.20999999999999996,
+        "ci95": [-0.25749999999999995, -0.16249999999999998]
+      },
+      "balanced": {
+        "estimate": 0.15125,
+        "ci95": [0.11374999999999996, 0.1875]
+      }
+    },
+    "ablate_A_value": {
+      "recovery": {
+        "estimate": -0.12249999999999997,
+        "ci95": [-0.1775, -0.065]
+      },
+      "retention": {
+        "estimate": -0.17000000000000004,
+        "ci95": [-0.21999999999999997, -0.12]
+      },
+      "balanced": {
+        "estimate": -0.14625,
+        "ci95": [-0.18625000000000003, -0.10750000000000003]
+      }
+    },
+    "ablate_random": {
+      "recovery": {
+        "estimate": -0.04249999999999998,
+        "ci95": [-0.07750000000000001, -0.0050000000000000044]
+      },
+      "retention": {
+        "estimate": -0.03749999999999998,
+        "ci95": [-0.057499999999999996, -0.020000000000000018]
+      },
+      "balanced": {
+        "estimate": -0.03999999999999998,
+        "ci95": [-0.06, -0.021249999999999963]
+      }
+    },
+    "wait": {
+      "recovery": {
+        "estimate": 0.54,
+        "ci95": [0.475, 0.6000000000000001]
+      },
+      "retention": {
+        "estimate": -0.07500000000000007,
+        "ci95": [-0.11249999999999993, -0.03749999999999998]
+      },
+      "balanced": {
+        "estimate": 0.23249999999999998,
+        "ci95": [0.19625000000000004, 0.2700000000000001]
+      }
+    },
+    "C_ablate_A_value": {
+      "recovery": {
+        "estimate": -0.18499999999999997,
+        "ci95": [-0.24000000000000002, -0.12999999999999998]
+      },
+      "retention": {
+        "estimate": -0.5025,
+        "ci95": [-0.57, -0.44000000000000006]
+      },
+      "balanced": {
+        "estimate": -0.34374999999999994,
+        "ci95": [-0.395, -0.29874999999999996]
+      }
+    },
+    "wait_ablate_A_value": {
+      "recovery": {
+        "estimate": 0.19750000000000006,
+        "ci95": [0.12249999999999994, 0.26]
+      },
+      "retention": {
+        "estimate": -0.14,
+        "ci95": [-0.1875, -0.09500000000000008]
+      },
+      "balanced": {
+        "estimate": 0.028750000000000026,
+        "ci95": [-0.01874999999999999, 0.06999999999999998]
+      }
+    },
+    "C_ablate_random": {
+      "recovery": {
+        "estimate": 0.45,
+        "ci95": [0.37749999999999995, 0.515]
+      },
+      "retention": {
+        "estimate": -0.20000000000000007,
+        "ci95": [-0.24749999999999994, -0.15249999999999997]
+      },
+      "balanced": {
+        "estimate": 0.12499999999999997,
+        "ci95": [0.08124999999999999, 0.16750000000000004]
+      }
+    },
+    "wait_ablate_random": {
+      "recovery": {
+        "estimate": 0.5150000000000001,
+        "ci95": [0.4475, 0.5775]
+      },
+      "retention": {
+        "estimate": -0.06000000000000005,
+        "ci95": [-0.09249999999999992, -0.030000000000000027]
+      },
+      "balanced": {
+        "estimate": 0.22750000000000004,
+        "ci95": [0.18625000000000005, 0.26625]
+      }
+    }
+  },
+  "C_ablated_minus_C": {
+    "C_ablate_A_value": {
+      "recovery": {
+        "estimate": -0.6975,
+        "ci95": [-0.7525, -0.64]
+      },
+      "retention": {
+        "estimate": -0.29250000000000004,
+        "ci95": [-0.38000000000000006, -0.21749999999999997]
+      },
+      "balanced": {
+        "estimate": -0.495,
+        "ci95": [-0.54875, -0.44625]
+      }
+    },
+    "C_ablate_random": {
+      "recovery": {
+        "estimate": -0.0625,
+        "ci95": [-0.10250000000000004, -0.025000000000000022]
+      },
+      "retention": {
+        "estimate": 0.009999999999999898,
+        "ci95": [-0.039999999999999925, 0.057499999999999996]
+      },
+      "balanced": {
+        "estimate": -0.02625000000000005,
+        "ci95": [-0.06, 0.0037499999999999756]
+      }
+    }
+  },
+  "wait_ablated_minus_wait": {
+    "wait_ablate_A_value": {
+      "recovery": {
+        "estimate": -0.3424999999999999,
+        "ci95": [-0.4075, -0.28]
+      },
+      "retention": {
+        "estimate": -0.06499999999999995,
+        "ci95": [-0.125, -0.012499999999999956]
+      },
+      "balanced": {
+        "estimate": -0.20374999999999993,
+        "ci95": [-0.25375000000000003, -0.15875]
+      }
+    },
+    "wait_ablate_random": {
+      "recovery": {
+        "estimate": -0.02499999999999991,
+        "ci95": [-0.057499999999999996, 0.0025000000000000577]
+      },
+      "retention": {
+        "estimate": 0.015000000000000013,
+        "ci95": [-0.02499999999999991, 0.05499999999999994]
+      },
+      "balanced": {
+        "estimate": -0.004999999999999949,
+        "ci95": [-0.03125, 0.017500000000000016]
+      }
+    }
+  },
+  "C_minus_ablation_only": {
+    "A_value": {
+      "C_ablate_A_value": {
+        "recovery": {
+          "estimate": -0.0625,
+          "ci95": [-0.10749999999999998, -0.024999999999999994]
+        },
+        "retention": {
+          "estimate": -0.33249999999999996,
+          "ci95": [-0.405, -0.265]
+        },
+        "balanced": {
+          "estimate": -0.19749999999999998,
+          "ci95": [-0.24374999999999997, -0.15374999999999997]
+        }
+      }
+    },
+    "random": {
+      "C_ablate_random": {
+        "recovery": {
+          "estimate": 0.4925,
+          "ci95": [0.42, 0.5549999999999999]
+        },
+        "retention": {
+          "estimate": -0.1625000000000001,
+          "ci95": [-0.21250000000000002, -0.11499999999999999]
+        },
+        "balanced": {
+          "estimate": 0.16499999999999995,
+          "ci95": [0.1225, 0.20625]
+        }
+      }
+    }
+  },
+  "wait_minus_ablation_only": {
+    "A_value": {
+      "wait_ablate_A_value": {
+        "recovery": {
+          "estimate": 0.32000000000000006,
+          "ci95": [0.24500000000000005, 0.38749999999999996]
+        },
+        "retention": {
+          "estimate": 0.030000000000000027,
+          "ci95": [-0.015000000000000013, 0.07999999999999996]
+        },
+        "balanced": {
+          "estimate": 0.17500000000000004,
+          "ci95": [0.12999999999999998, 0.21499999999999997]
+        }
+      }
+    },
+    "random": {
+      "wait_ablate_random": {
+        "recovery": {
+          "estimate": 0.5575000000000001,
+          "ci95": [0.49249999999999994, 0.62]
+        },
+        "retention": {
+          "estimate": -0.022500000000000075,
+          "ci95": [-0.05249999999999999, 0.007499999999999951]
+        },
+        "balanced": {
+          "estimate": 0.2675,
+          "ci95": [0.23124999999999996, 0.30250000000000005]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "qwen3-vl-2b": {
+    "recovered": 769,
+    "chart": 81.0,
+    "mixed": 19.0
+  },
+  "qwen3-vl-4b": {
+    "recovered": 986,
+    "chart": 89.4,
+    "mixed": 10.6
+  },
+  "qwen3-vl-8b": {
+    "recovered": 988,
+    "chart": 94.7,
+    "mixed": 4.8,
+    "none": 0.3,
+    "other": 0.2
+  },
+  "qwen2.5-vl-3b": {
+    "recovered": 611,
+    "chart": 86.3,
+    "mixed": 4.4,
+    "none": 8.5,
+    "other": 0.8
+  },
+  "qwen2.5-vl-7b": {
+    "recovered": 608,
+    "chart": 92.9,
+    "mixed": 1.8,
+    "none": 5.1,
+    "other": 0.2
+  },
+  "internvl3.5-4b": {
+    "recovered": 993,
+    "chart": 94.8,
+    "mixed": 5.1,
+    "none": 0.1
+  },
+  "internvl3.5-8b": {
+    "recovered": 984,
+    "chart": 80.4,
+    "mixed": 19.6
+  },
+  "pixtral-12b": {
+    "recovered": 914,
+    "chart": 86.3,
+    "mixed": 13.1,
+    "none": 0.4,
+    "sibling": 0.1
+  }
+}
