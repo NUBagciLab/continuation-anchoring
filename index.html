@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuation Anchoring: Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag | WSDM 2027</title>
+<meta name="description" content="Vision-language models keep chart misreadings that they must continue, although their own likelihoods flag them. Paper, code and data, WSDM 2027.">
+<meta name="keywords" content="continuation anchoring, vision-language models, multimodal large language models, chart question answering, self-correction, error propagation, probing, test-time intervention, hallucination detection, WSDM 2027">
+<meta name="author" content="Rishi Ahuja, Zhixiang Wang, Ulas Bagci">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://nubagcilab.github.io/continuation-anchoring/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="license" href="https://github.com/NUBagciLab/continuation-anchoring/blob/main/LICENSE">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+
+<!-- Google Scholar -->
+<meta name="citation_title" content="Continuation Anchoring: Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag">
+<meta name="citation_author" content="Ahuja, Rishi">
+<meta name="citation_author_institution" content="Dr. B.R. Ambedkar National Institute of Technology Jalandhar">
+<meta name="citation_author_orcid" content="0009-0000-3403-010X">
+<meta name="citation_author" content="Wang, Zhixiang">
+<meta name="citation_author_institution" content="Northwestern University">
+<meta name="citation_author_orcid" content="0000-0002-4778-7539">
+<meta name="citation_author" content="Bagci, Ulas">
+<meta name="citation_author_institution" content="Northwestern University">
+<meta name="citation_author_orcid" content="0000-0001-7379-6829">
+<meta name="citation_publication_date" content="2027/02">
+<meta name="citation_conference_title" content="Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM '27)">
+<meta name="citation_publisher" content="ACM">
+<meta name="citation_doi" content="10.1145/3862322.3877461">
+<meta name="citation_isbn" content="979-8-4007-3117-4">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://nubagcilab.github.io/continuation-anchoring/">
+
+<!-- Link previews -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Continuation Anchoring">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Continuation Anchoring: Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag">
+<meta property="og:description" content="Vision-language models keep chart misreadings that they must continue, although their own likelihoods flag them. WSDM 2027.">
+<meta property="og:url" content="https://nubagcilab.github.io/continuation-anchoring/">
+<meta property="og:image" content="https://nubagcilab.github.io/continuation-anchoring/assets/img/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title of the paper above its first figure: the same misreading is kept in the model's own turn and corrected in the user turn.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Continuation Anchoring (WSDM 2027)">
+<meta name="twitter:description" content="Vision-language models keep chart misreadings that they must continue, although their own likelihoods flag them.">
+<meta name="twitter:image" content="https://nubagcilab.github.io/continuation-anchoring/assets/img/preview.png">
+<meta name="twitter:image:alt" content="Title of the paper above its first figure: the same misreading is kept in the model's own turn and corrected in the user turn.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nubagcilab.github.io/continuation-anchoring/",
+      "url": "https://nubagcilab.github.io/continuation-anchoring/",
+      "name": "Continuation Anchoring: Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag",
+      "inLanguage": "en",
+      "mainEntity": {"@id": "https://nubagcilab.github.io/continuation-anchoring/#paper"},
+      "primaryImageOfPage": {"@type": "ImageObject", "url": "https://nubagcilab.github.io/continuation-anchoring/assets/img/preview.png", "width": 1200, "height": 630}
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://nubagcilab.github.io/continuation-anchoring/#paper",
+      "headline": "Continuation Anchoring: Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag",
+      "name": "Continuation Anchoring: Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag",
+      "abstract": "Multimodal assistants often answer a chart question by first writing the values that they read. This paper asks what they do when one of these readings is wrong. A misreading is planted in the drafts of nine open vision-language models (2B–12B), and only the place of the draft and its stated author vary. A model that continues the draft in its own reply corrects only 17–53% of the errors; when the user turn quotes the same draft, eight of the nine models correct 68–99%.",
+      "author": [
+        {"@type": "Person", "name": "Rishi Ahuja", "url": "https://rishia.in", "sameAs": "https://orcid.org/0009-0000-3403-010X", "affiliation": {"@type": "CollegeOrUniversity", "name": "Dr. B.R. Ambedkar National Institute of Technology Jalandhar"}},
+        {"@type": "Person", "name": "Zhixiang Wang", "sameAs": "https://orcid.org/0000-0002-4778-7539", "affiliation": {"@type": "CollegeOrUniversity", "name": "Northwestern University"}},
+        {"@type": "Person", "name": "Ulas Bagci", "sameAs": "https://orcid.org/0000-0001-7379-6829", "affiliation": {"@type": "CollegeOrUniversity", "name": "Northwestern University"}}
+      ],
+      "datePublished": "2027-02",
+      "inLanguage": "en",
+      "image": "https://nubagcilab.github.io/continuation-anchoring/assets/img/preview.png",
+      "url": "https://nubagcilab.github.io/continuation-anchoring/",
+      "sameAs": "https://doi.org/10.1145/3862322.3877461",
+      "identifier": {"@type": "PropertyValue", "propertyID": "DOI", "value": "10.1145/3862322.3877461"},
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "keywords": ["vision-language models", "chart question answering", "self-correction", "error propagation", "probing", "test-time intervention"],
+      "isPartOf": {"@type": "Book", "name": "Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM '27)", "isbn": "979-8-4007-3117-4", "publisher": {"@type": "Organization", "name": "Association for Computing Machinery"}},
+      "publisher": {"@type": "Organization", "name": "Association for Computing Machinery"}
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://nubagcilab.github.io/continuation-anchoring/#data",
+      "name": "Continuation Anchoring chart families",
+      "description": "500 families of bar, line and pie charts with comparison, sum, difference and ranking questions. The two charts of a family differ in exactly two values and have different correct answers. Every chart is provided with and without its printed values, 2,000 images in total.",
+      "url": "https://github.com/NUBagciLab/continuation-anchoring/tree/main/data",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "creator": [{"@type": "Person", "name": "Rishi Ahuja"}, {"@type": "Person", "name": "Zhixiang Wang"}, {"@type": "Person", "name": "Ulas Bagci"}],
+      "citation": {"@id": "https://nubagcilab.github.io/continuation-anchoring/#paper"},
+      "keywords": ["chart question answering", "vision-language models", "self-correction"],
+      "distribution": {"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://github.com/NUBagciLab/continuation-anchoring/archive/refs/heads/main.zip"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Continuation Anchoring: code and results",
+      "codeRepository": "https://github.com/NUBagciLab/continuation-anchoring",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/license/mit",
+      "author": [{"@type": "Person", "name": "Rishi Ahuja"}, {"@type": "Person", "name": "Zhixiang Wang"}, {"@type": "Person", "name": "Ulas Bagci"}],
+      "citation": {"@id": "https://nubagcilab.github.io/continuation-anchoring/#paper"}
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Outfit'; src: url('assets/fonts/outfit.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Anchoring Serif'; src: url('assets/fonts/serif-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Anchoring Serif'; src: url('assets/fonts/serif-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Anchoring Serif'; src: url('assets/fonts/serif-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  --text: #353535; --strong: #1f1f1f; --muted: #666667; --rule: #e6e6e6; --soft: #f6f6f6; --button: #ebebeb; --accent: #174ea6;
+  --own: #c43c39; --user: #257de0; --gate: #f3f0fc;
+  --sans: 'Outfit', system-ui, sans-serif; --serif: 'Anchoring Serif', Charter, Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: #fff; color: var(--text); font: 300 17px/1.6 var(--sans); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; background: #fff; padding: 8px 12px; z-index: 5; }
+
+.nav { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 26px; font-size: 16px; font-weight: 400; }
+.nav a { color: var(--text); white-space: nowrap; } .nav a:hover { color: var(--accent); text-decoration: none; }
+.nav div { display: flex; gap: 26px; }
+
+header.paper { padding: 76px 0 0; }
+.venue { display: flex; align-items: center; gap: 18px; margin: 0 0 30px; color: var(--muted); font-size: 16px; font-weight: 400; }
+.venue img { display: block; height: 34px; width: auto; }
+.venue span { border-left: 1px solid var(--rule); padding-left: 18px; line-height: 1.4; }
+h1 { margin: 0; font-weight: 400; color: var(--strong); font-size: 50px; line-height: 1.12; letter-spacing: -0.015em; }
+h1 span { display: block; margin-top: 14px; font-size: 27px; line-height: 1.3; font-weight: 300; letter-spacing: -0.005em; color: var(--text); max-width: 26em; }
+.authors { margin: 32px 0 6px; font-size: 20px; font-weight: 400; color: var(--strong); }
+.authors span { white-space: nowrap; margin-right: 22px; }
+.authors a.name { color: inherit; }
+.authors img { width: 16px; height: 16px; vertical-align: -1px; margin-left: 5px; }
+sup { font-size: .62em; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; margin-left: 1px; }
+.affil { margin: 0; color: var(--muted); font-size: 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 0; padding: 0; list-style: none; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 9px; background: var(--button); color: var(--strong); padding: 10px 14px; font: 500 13px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.btn:hover { background: #dfdfdf; text-decoration: none; }
+.btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+section { padding-top: 76px; }
+h2 { margin: 0 0 20px; font-weight: 400; font-size: 30px; line-height: 1.25; color: var(--strong); letter-spacing: -0.01em; }
+h3 { margin: 52px 0 10px; font-weight: 400; font-size: 22px; line-height: 1.35; color: var(--strong); }
+h2 + h3 { margin-top: 0; }
+p { margin: 0 0 16px; }
+.text p { font: 400 17px/1.68 var(--serif); max-width: 47em; }
+em { font-style: italic; }
+
+figure { margin: 0; }
+figcaption, .caption { margin: 14px 0 0; font: 300 15px/1.55 var(--sans); color: var(--muted); max-width: 62em; text-align: left; }
+.caption { margin: 0 0 12px; }
+figcaption b, .caption b { font-weight: 500; color: var(--text); }
+.lead { margin-top: 54px; }
+img { max-width: 100%; height: auto; }
+.wide { overflow-x: auto; }
+.wide img { display: block; width: 100%; }
+
+.plot { margin: 26px 0 0; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 14px; font-size: 15px; font-weight: 400; }
+.k { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; }
+.own { background: var(--own); } .user { background: var(--user); }
+.head .gap { overflow: visible; }
+.row, .axis { display: grid; grid-template-columns: 142px 1fr 84px; align-items: center; }
+.row { height: 33px; font-size: 15.5px; font-weight: 400; border-radius: 4px; }
+.row:hover, .row:focus-visible { background: var(--soft); }
+.track { position: relative; height: 100%; margin: 0 10px; background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 25%); border-right: 1px solid var(--rule); }
+.track i { position: absolute; top: 50%; }
+.bar { height: 2px; margin-top: -1px; background: #bdbdbd; }
+.dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+.gap { justify-self: end; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+.axis { font-size: 13.5px; color: var(--muted); }
+.axis .ticks { position: relative; height: 22px; margin: 4px 10px 0; }
+.axis .ticks b { position: absolute; transform: translateX(-50%); font-weight: 300; }
+.head { height: 26px; color: var(--muted); font-size: 13.5px; } .head .gap { color: var(--muted); }
+#tip { position: absolute; z-index: 4; display: none; pointer-events: none; background: #fff; border: 1px solid #d9d9d9; border-radius: 8px; box-shadow: 0 6px 22px rgba(0,0,0,.10); padding: 10px 13px; font-size: 14px; line-height: 1.5; font-weight: 400; }
+#tip b { display: block; font-weight: 500; color: var(--strong); } #tip span { display: block; white-space: nowrap; }
+
+details { margin-top: 18px; }
+summary { cursor: pointer; font-weight: 400; color: var(--accent); width: fit-content; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; font-weight: 400; font-variant-numeric: tabular-nums; border-top: 1.5px solid var(--strong); border-bottom: 1.5px solid var(--strong); }
+.tbl { margin: 26px 0 0; } details .tbl { margin-top: 14px; }
+th, td { padding: 6px 12px; text-align: right; white-space: nowrap; font-weight: inherit; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+thead th { font-weight: 500; color: var(--strong); vertical-align: bottom; }
+thead tr:last-child th { border-bottom: 1px solid #9a9a9a; }
+thead tr:first-child th[colspan] { text-align: center; }
+td b { font-weight: 600; color: var(--strong); }
+.g { background: var(--gate); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+
+.charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 22px; margin-top: 26px; }
+.charts img { display: block; width: 100%; border: 1px solid var(--rule); border-radius: 4px; }
+.charts p { margin: 0; font-weight: 400; font-size: 15.5px; color: var(--strong); }
+pre { margin: 0; overflow-x: auto; background: var(--soft); border-radius: 9px; padding: 18px 20px; font: 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); }
+.cite { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; } .cite h2 { margin: 0; }
+footer { margin-top: 84px; border-top: 1px solid var(--rule); padding: 24px 0 48px; color: var(--muted); font-size: 15px; }
+footer p { margin: 0 0 6px; max-width: 58em; }
+
+@media (max-width: 720px) {
+  body { font-size: 16.5px; } .wrap { padding: 0 20px; }
+  .nav div a:not(:last-child) { display: none; }
+  header.paper { padding-top: 46px; } .venue { margin-bottom: 24px; font-size: 15px; }
+  h1 { font-size: 37px; } h1 span { font-size: 22px; }
+  .authors { font-size: 18px; } .authors span { display: block; margin-bottom: 4px; }
+  section { padding-top: 58px; } h2 { font-size: 26px; } h3 { font-size: 20px; margin-top: 42px; }
+  .lead .wide img { width: 860px; max-width: none; }
+  .row, .axis { grid-template-columns: 108px 1fr 38px; } .row { font-size: 14px; } .track, .axis .ticks { margin-left: 8px; margin-right: 8px; }
+  .two { grid-template-columns: 1fr; gap: 0; }
+  .charts { gap: 8px; } .charts p { font-size: 13.5px; }
+}
+@media print { .nav, .links, #copy { display: none; } details > * { display: block; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <nav class="nav" aria-label="Sections">
+    <a href="#main">Continuation Anchoring</a>
+    <div><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#data">Data</a><a href="#citation">Citation</a><a href="https://github.com/NUBagciLab/continuation-anchoring">GitHub</a></div>
+  </nav>
+
+  <main id="main">
+  <article>
+  <header class="paper">
+    <p class="venue"><a href="https://www.wsdm-conference.org/2027/"><img src="assets/img/wsdm-2027.svg" width="170" height="34" alt="WSDM 2027"></a><span>Short paper, February 15–19, 2027, Hong&nbsp;Kong</span></p>
+    <h1>Continuation Anchoring<i class="sr">: </i><span>Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag</span></h1>
+    <p class="authors">
+      <span><a class="name" href="https://rishia.in">Rishi Ahuja</a><sup>1,*</sup><a href="https://orcid.org/0009-0000-3403-010X"><img src="assets/img/orcid.svg" width="16" height="16" alt="ORCID of Rishi Ahuja"></a></span>
+      <span>Zhixiang Wang<sup>2</sup><a href="https://orcid.org/0000-0002-4778-7539"><img src="assets/img/orcid.svg" width="16" height="16" alt="ORCID of Zhixiang Wang"></a></span>
+      <span>Ulas Bagci<sup>2</sup><a href="https://orcid.org/0000-0001-7379-6829"><img src="assets/img/orcid.svg" width="16" height="16" alt="ORCID of Ulas Bagci"></a></span>
+    </p>
+    <p class="affil"><sup>1</sup> Dr. B.R. Ambedkar National Institute of Technology Jalandhar, India</p>
+    <p class="affil"><sup>2</sup> Northwestern University, Chicago, USA</p>
+    <p class="affil"><sup>*</sup> Corresponding author</p>
+    <ul class="links">
+      <li><a class="btn" href="docs/supplement.pdf">Supplement <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>
+      <li><a class="btn" href="https://github.com/NUBagciLab/continuation-anchoring">Code <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>
+      <li><a class="btn" href="https://github.com/NUBagciLab/continuation-anchoring/tree/main/data">Data <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>
+      <li><a class="btn" href="#citation">BibTeX <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M3 8l4 4 4-4"/></svg></a></li>
+    </ul>
+  </header>
+
+  <figure class="lead">
+    <div class="wide" tabindex="0" role="group" aria-label="Figure 1"><picture><source srcset="assets/img/figure1.webp" type="image/webp"><img src="docs/figures/figure1.png" width="2170" height="595" fetchpriority="high" alt="Three panels. First, the chart shows July at 8 percent and August at 26 percent, but the draft says 22 and 12 percent; the model keeps the error in its own turn and corrects it when the user turn quotes the same draft. Second, the likelihood of the values and a probe on layer 24 flag the error, yet the answer stays wrong. Third, the word Wait is added after the flagged draft, and the model reads the chart again and answers correctly."></picture></div>
+    <figcaption><b>Figure 1.</b> Continuation anchoring on a real case (Qwen3-VL 4B, replies shortened; ranges are over models). (1) The model keeps a planted misreading that it continues, but corrects it when the user turn quotes the draft (68–99% for eight of nine models). (2) Its likelihoods and a probe register the error. (3) Adding “<em>Wait,</em>” only to flagged drafts makes the model read the chart again.</figcaption>
+  </figure>
+
+  <section id="abstract" class="text">
+    <h2>Abstract</h2>
+    <p>Multimodal assistants often answer a chart question by first writing the values that they read. This paper asks what they do when one of these readings is wrong. A misreading is planted in the drafts of nine open vision-language models (2B–12B), and only the place of the draft and its stated author vary. A model that continues the draft in its own reply corrects only 17–53% of the errors; when the user turn quotes the same draft, eight of the nine models correct 68–99%. The stated author makes little difference while the model continues; in a new reply, the model rechecks another assistant’s draft but still partly trusts its own. The models register the error: given the chart, their own likelihoods mark the planted values as unlikely, but these likelihoods do not predict whether a model corrects the draft. A short cue such as “<em>Wait,</em>” makes them read the chart again, but it also changes some correct readings. The cue can instead be added only where a hidden-state probe or the likelihood flags an error. This gate, with 5% of drafts on labeled charts wrong, is as accurate as adding the cue everywhere (within 0.7 points), or more so, on seven of eight models, for about a tenth of the extra tokens. The cue rarely fixes values that the models misread themselves (at most 6% on unlabeled charts).</p>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+
+    <h3>Errors in a continued draft stay</h3>
+    <div class="text"><p>Each model first answers a chart question correctly. Two of the values in its draft are then replaced with those of a second chart, and the same draft is placed either at the start of the model’s own reply or in the user turn. The chart is in the input in both cases. The user turn raises the share of corrected drafts by 35–60 points on eight models and by 6 points on Qwen2.5-VL 3B; every 95% interval excludes zero.</p></div>
+    <figure class="plot">
+      <div class="key"><span><i class="k own"></i>Draft continued in the model’s own turn</span><span><i class="k user"></i>Same draft quoted in the user turn</span></div>
+      <div id="recovery">
+        <div class="row head"><span></span><span></span><span class="gap">Difference</span></div>
+        <div class="row" tabindex="0" data-tip="&lt;b&gt;Qwen3-VL 2B&lt;/b&gt;&lt;span&gt;&lt;i class=&#x27;k own&#x27;&gt;&lt;/i&gt;Own turn 49.8% [46.3, 53.4]&lt;/span&gt;&lt;span&gt;&lt;i class=&#x27;k user&#x27;&gt;&lt;/i&gt;User turn 84.9% [82.4, 87.5]&lt;/span&gt;&lt;span&gt;Difference +35.2 points [31.2, 39.1]&lt;/span&gt;"><span class="m">Qwen3-VL 2B</span><span class="track"><i class="bar" style="left:49.8%;width:35.2%"></i><i class="dot own" style="left:49.8%"></i><i class="dot user" style="left:84.9%"></i></span><span class="gap">+35</span></div>
+        <div class="row" tabindex="0" data-tip="&lt;b&gt;Qwen3-VL 4B&lt;/b&gt;&lt;span&gt;&lt;i class=&#x27;k own&#x27;&gt;&lt;/i&gt;Own turn 50.1% [46.5, 53.8]&lt;/span&gt;&lt;span&gt;&lt;i class=&#x27;k user&#x27;&gt;&lt;/i&gt;User turn 93.9% [92.0, 95.5]&lt;/span&gt;&lt;span&gt;Difference +43.8 points [39.7, 47.9]&lt;/span&gt;"><span class="m">Qwen3-VL 4B</span><span class="track"><i class="bar" style="left:50.1%;width:43.8%"></i><i class="dot own" style="left:50.1%"></i><i class="dot user" style="left:93.9%"></i></span><span class="gap">+44</span></div>
+        <div class="row" tabindex="0" data-tip="&lt;b&gt;Qwen3-VL 8B&lt;/b&gt;&lt;span&gt;&lt;i class=&#x27;k own&#x27;&gt;&lt;/i&gt;Own turn 52.6% [48.9, 56.4]&lt;/span&gt;&lt;span&gt;&lt;i class=&#x27;k user&#x27;&gt;&lt;/i&gt;User turn 98.8% [98.0, 99.4]&lt;/span&gt;&lt;span&gt;Difference +46.2 points [42.5, 49.9]&lt;/span&gt;"><span class="m">Qwen3-VL 8B</span><span class="track"><i class="bar" style="left:52.6%;width:46.2%"></i><i class="dot own" style="left:52.6%"></i><i class="dot user" style="left:98.8%"></i></span><span class="gap">+46</span></div>
+        <div class="row" tabindex="0" data-tip="&lt;b&gt;Qwen2.5-VL 3B&lt;/b&gt;&lt;span&gt;&lt;i class=&#x27;k own&#x27;&gt;&lt;/i&gt;Own turn 38.9% [35.4, 42.6]&lt;/span&gt;&lt;span&gt;&lt;i class=&#x27;k user&#x27;&gt;&lt;/i&gt;User turn 45.0% [41.0, 48.8]&lt;/span&gt;&lt;span&gt;Difference +6.0 points [2.1, 9.5]&lt;/span&gt;"><span class="m">Qwen2.5-VL 3B</span><span class="track"><i class="bar" style="left:38.9%;width:6.0%"></i><i class="dot own" style="left:38.9%"></i><i class="dot user" style="left:45.0%"></i></span><span class="gap">+6</span></div>
+        <div class="row" tabindex="0" data-tip="&lt;b&gt;Qwen2.5-VL 7B&lt;/b&gt;&lt;span&gt;&lt;i class=&#x27;k own&#x27;&gt;&lt;/i&gt;Own turn 38.5% [34.6, 42.4]&lt;/span&gt;&lt;span&gt;&lt;i class=&#x27;k user&#x27;&gt;&lt;/i&gt;User turn 95.9% [94.0, 97.7]&lt;/span&gt;&lt;span&gt;Difference +57.5 points [53.4, 61.8]&lt;/span&gt;"><span class="m">Qwen2.5-VL 7B</span><span class="track"><i class="bar" style="left:38.5%;width:57.5%"></i><i class="dot own" style="left:38.5%"></i><i class="dot user" style="left:95.9%"></i></span><span class="gap">+57</span></div>
+        <div class="row" tabindex="0" data-tip="&lt;b&gt;InternVL3.5 4B&lt;/b&gt;&lt;span&gt;&lt;i class=&#x27;k own&#x27;&gt;&lt;/i&gt;Own turn 39.4% [36.3, 42.7]&lt;/span&gt;&lt;span&gt;&lt;i class=&#x27;k user&#x27;&gt;&lt;/i&gt;User turn 99.2% [98.5, 99.8]&lt;/span&gt;&lt;span&gt;Difference +59.8 points [56.5, 62.9]&lt;/span&gt;"><span class="m">InternVL3.5 4B</span><span class="track"><i class="bar" style="left:39.4%;width:59.8%"></i><i class="dot own" style="left:39.4%"></i><i class="dot user" style="left:99.2%"></i></span><span class="gap">+60</span></div>
+        <div class="row" tabindex="0" data-tip="&lt;b&gt;InternVL3.5 8B&lt;/b&gt;&lt;span&gt;&lt;i class=&#x27;k own&#x27;&gt;&lt;/i&gt;Own turn 52.1% [48.9, 55.5]&lt;/span&gt;&lt;span&gt;&lt;i class=&#x27;k user&#x27;&gt;&lt;/i&gt;User turn 98.0% [97.0, 98.8]&lt;/span&gt;&lt;span&gt;Difference +45.9 points [42.6, 49.3]&lt;/span&gt;"><span class="m">InternVL3.5 8B</span><span class="track"><i class="bar" style="left:52.1%;width:45.9%"></i><i class="dot own" style="left:52.1%"></i><i class="dot user" style="left:98.0%"></i></span><span class="gap">+46</span></div>
+        <div class="row" tabindex="0" data-tip="&lt;b&gt;Gemma 3 4B&lt;/b&gt;&lt;span&gt;&lt;i class=&#x27;k own&#x27;&gt;&lt;/i&gt;Own turn 27.7% [24.6, 31.0]&lt;/span&gt;&lt;span&gt;&lt;i class=&#x27;k user&#x27;&gt;&lt;/i&gt;User turn 84.0% [81.1, 87.0]&lt;/span&gt;&lt;span&gt;Difference +56.3 points [52.0, 60.8]&lt;/span&gt;"><span class="m">Gemma 3 4B</span><span class="track"><i class="bar" style="left:27.7%;width:56.3%"></i><i class="dot own" style="left:27.7%"></i><i class="dot user" style="left:84.0%"></i></span><span class="gap">+56</span></div>
+        <div class="row" tabindex="0" data-tip="&lt;b&gt;Pixtral 12B&lt;/b&gt;&lt;span&gt;&lt;i class=&#x27;k own&#x27;&gt;&lt;/i&gt;Own turn 17.2% [14.8, 19.6]&lt;/span&gt;&lt;span&gt;&lt;i class=&#x27;k user&#x27;&gt;&lt;/i&gt;User turn 68.3% [65.0, 71.9]&lt;/span&gt;&lt;span&gt;Difference +51.0 points [47.2, 55.1]&lt;/span&gt;"><span class="m">Pixtral 12B</span><span class="track"><i class="bar" style="left:17.2%;width:51.0%"></i><i class="dot own" style="left:17.2%"></i><i class="dot user" style="left:68.3%"></i></span><span class="gap">+51</span></div>
+        <div class="axis"><span></span><span class="ticks"><b style="left:0">0</b><b style="left:25%">25</b><b style="left:50%">50</b><b style="left:75%">75</b><b style="left:100%">100%</b></span><span></span></div>
+      </div>
+      <figcaption><b>Figure 2.</b> Recovery: percentage of drafts with a planted misreading that end in the correct answer. Differences are in percentage points.</figcaption>
+    </figure>
+    <details><summary>Recovery for all draft positions</summary>
+      <figure class="tbl"><figcaption class="caption" id="t1"><b>Table 1.</b> Recovery (%) of planted misreadings for each draft position. Other: the reply starts with the draft, and a note says that another assistant wrote it. Restart: the draft is the previous assistant turn. Other restart: the user turn quotes the draft as another assistant’s. No image: the chart is removed.</figcaption>
+      <div class="scroll" tabindex="0" role="group" aria-label="Table 1"><table aria-labelledby="t1">
+        <thead><tr><th scope="col">Model</th><th scope="col">Families</th><th scope="col">Own</th><th scope="col">Other</th><th scope="col">Restart</th><th scope="col">Other restart</th><th scope="col">User turn</th><th scope="col">No image</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Qwen3-VL 2B</th><td>445</td><td>50</td><td>47</td><td>69</td><td>89</td><td>85</td><td>3</td></tr>
+          <tr><th scope="row">Qwen3-VL 4B</th><td>498</td><td>50</td><td>45</td><td>62</td><td>97</td><td>94</td><td>2</td></tr>
+          <tr><th scope="row">Qwen3-VL 8B</th><td>498</td><td>53</td><td>58</td><td>84</td><td>98</td><td>99</td><td>2</td></tr>
+          <tr><th scope="row">Qwen2.5-VL 3B</th><td>407</td><td>39</td><td>39</td><td>33</td><td>46</td><td>45</td><td>4</td></tr>
+          <tr><th scope="row">Qwen2.5-VL 7B</th><td>342</td><td>38</td><td>38</td><td>61</td><td>96</td><td>96</td><td>5</td></tr>
+          <tr><th scope="row">InternVL3.5 4B</th><td>499</td><td>39</td><td>31</td><td>51</td><td>99</td><td>99</td><td>2</td></tr>
+          <tr><th scope="row">InternVL3.5 8B</th><td>494</td><td>52</td><td>47</td><td>72</td><td>98</td><td>98</td><td>2</td></tr>
+          <tr><th scope="row">Gemma 3 4B</th><td>431</td><td>28</td><td>28</td><td>32</td><td>81</td><td>84</td><td>3</td></tr>
+          <tr><th scope="row">Pixtral 12B</th><td>490</td><td>17</td><td>16</td><td>46</td><td>71</td><td>68</td><td>3</td></tr>
+        </tbody></table></div></figure>
+    </details>
+
+    <h3>The error is registered but not acted on</h3>
+    <div class="two">
+      <div class="text"><p>One forward pass over the draft gives the negative log-likelihood of the two edited values. This score separates wrong from correct drafts with an AUROC of at least 0.998 on labeled charts and 0.94–0.99 on unlabeled charts, without any training. A linear probe of the hidden state at the last prompt token reaches 0.9997 or more at the best layer on eight models, whereas all controls stay at or below 0.57.</p>
+      <p>Neither score predicts which drafts a model corrects. The probe flags 97.2–99.8% of the wrong drafts that the models keep, and its scores for kept and corrected drafts are nearly the same (AUROC 0.42–0.49). A failure to correct is therefore not a failure to detect.</p></div>
+      <figure><img src="assets/img/figure2.webp" width="1332" height="620" loading="lazy" decoding="async" alt="Left: probe AUROC rises to 1.0 within the first 15 percent of the layers, while the controls stay near 0.5. Right: probe scores of supported drafts lie near 0, and those of corrected and kept drafts both lie near 1 and overlap.">
+      <figcaption><b>Figure 3.</b> Last-token probes, seven models. (a) Median and range over models. (b) Pooled scores: drafts that a model corrects and keeps score alike.</figcaption></figure>
+    </div>
+
+    <h3>A gated recheck costs about a tenth of the extra tokens</h3>
+    <div class="text"><p>The cue “<em>Wait,</em>” after the draft recovers 75–100% of the planted errors, whereas a majority vote over eight samples changes recovery by at most 9 points. However, the cue also changes some correct readings. The gate therefore adds it only where the probe, or the likelihood alone, flags the draft. The likelihood gate needs only token log-probabilities, and drafts known to be correct to set its threshold.</p></div>
+    <figure class="tbl"><figcaption class="caption" id="t2"><b>Table 2.</b> Accuracy (%) when 5% of the drafts contain an error, and extra generated tokens per draft. Shaded: the proposed gate. Bold: better of “every draft” and “probe gate” by more than one point.</figcaption>
+      <div class="scroll" tabindex="0" role="group" aria-label="Table 2"><table aria-labelledby="t2">
+      <thead>
+        <tr><th></th><th colspan="4" scope="colgroup">Accuracy</th><th colspan="2" scope="colgroup">Extra tokens</th></tr>
+        <tr><th scope="col">Model</th><th scope="col">No recheck</th><th scope="col">Every draft</th><th scope="col" class="g">Probe gate</th><th scope="col" class="g">Likelihood gate</th><th scope="col">Every draft</th><th scope="col" class="g">Probe gate</th></tr></thead>
+      <tbody>
+          <tr><th scope="row">Qwen3-VL 2B</th><td>78.9</td><td><b>89.9</b></td><td class="g">80.5</td><td class="g">80.7</td><td>53.0</td><td class="g">5.1</td></tr>
+          <tr><th scope="row">Qwen3-VL 4B</th><td>96.7</td><td>99.9</td><td class="g">99.2</td><td class="g">99.2</td><td>27.3</td><td class="g">3.0</td></tr>
+          <tr><th scope="row">Qwen3-VL 8B</th><td>97.2</td><td>99.9</td><td class="g">99.6</td><td class="g">99.6</td><td>41.8</td><td class="g">3.4</td></tr>
+          <tr><th scope="row">Qwen2.5-VL 3B</th><td>87.0</td><td>82.2</td><td class="g"><b>88.6</b></td><td class="g">88.4</td><td>40.1</td><td class="g">2.3</td></tr>
+          <tr><th scope="row">Qwen2.5-VL 7B</th><td>90.3</td><td>86.9</td><td class="g"><b>92.9</b></td><td class="g">92.5</td><td>43.4</td><td class="g">3.4</td></tr>
+          <tr><th scope="row">InternVL3.5 4B</th><td>96.5</td><td>99.6</td><td class="g">99.5</td><td class="g">99.5</td><td>35.9</td><td class="g">2.2</td></tr>
+          <tr><th scope="row">InternVL3.5 8B</th><td>96.9</td><td>99.5</td><td class="g">99.2</td><td class="g">99.3</td><td>28.9</td><td class="g">2.2</td></tr>
+          <tr><th scope="row">Pixtral 12B</th><td>95.1</td><td>92.9</td><td class="g"><b>98.9</b></td><td class="g">98.8</td><td>28.3</td><td class="g">2.6</td></tr>
+      </tbody></table></div></figure>
+
+    <h3>Scope</h3>
+    <div class="text"><p>The experiments measure the response to planted misreadings, not how often models misread charts. The cue seldom fixes values that the models misread themselves: on unlabeled charts, three models recover at most 6% of such drafts. The study covers one greedy run of open models with 2B–12B parameters on charts generated for this study. All results with 95% confidence intervals, together with the steering and ablation experiments, are in the <a href="docs/supplement.pdf">supplement</a>.</p></div>
+  </section>
+
+  <section id="data">
+    <h2>Data</h2>
+    <div class="text"><p>The dataset has 500 chart families (167 bar, 167 line and 166 pie) with four question types: comparison, sum, difference and ranking. The two charts of a family differ in exactly two values, and the correct answer differs between them. Every chart is provided with and without its printed values, for a total of 2,000 images. The <a href="https://github.com/NUBagciLab/continuation-anchoring/tree/main/data">repository</a> has the images, the value tables, the questions and the answers.</p></div>
+    <div class="charts">
+      <p>Chart A</p><p>Chart B</p><p>Chart A, unlabeled</p>
+      <img src="data/labeled/images/0001-bar-comparison-a.png" width="1200" height="900" loading="lazy" decoding="async" alt="Bar chart with printed values">
+      <img src="data/labeled/images/0001-bar-comparison-b.png" width="1200" height="900" loading="lazy" decoding="async" alt="The same bar chart with two values changed">
+      <img src="data/unlabeled/images/0001-bar-comparison-a.png" width="1200" height="900" loading="lazy" decoding="async" alt="The first bar chart without printed values">
+      <img src="data/labeled/images/0210-line-sum-a.png" width="1200" height="900" loading="lazy" decoding="async" alt="Line chart with printed values">
+      <img src="data/labeled/images/0210-line-sum-b.png" width="1200" height="900" loading="lazy" decoding="async" alt="The same line chart with two values changed">
+      <img src="data/unlabeled/images/0210-line-sum-a.png" width="1200" height="900" loading="lazy" decoding="async" alt="The first line chart without printed values">
+      <img src="data/labeled/images/0459-pie-ranking-a.png" width="1200" height="900" loading="lazy" decoding="async" alt="Pie chart with printed values">
+      <img src="data/labeled/images/0459-pie-ranking-b.png" width="1200" height="900" loading="lazy" decoding="async" alt="The same pie chart with two values changed">
+      <img src="data/unlabeled/images/0459-pie-ranking-a.png" width="1200" height="900" loading="lazy" decoding="async" alt="The first pie chart without printed values">
+    </div>
+  </section>
+
+  <section id="citation">
+    <div class="cite"><h2>Citation</h2><button class="btn" id="copy" type="button">Copy</button></div>
+<pre id="bib" tabindex="0">@inproceedings{ahuja2027continuation,
+  title     = {Continuation Anchoring: Multimodal Assistants Keep Misreadings That Their Own Likelihoods Flag},
+  author    = {Ahuja, Rishi and Wang, Zhixiang and Bagci, Ulas},
+  booktitle = {Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM '27)},
+  year      = {2027},
+  publisher = {ACM},
+  address   = {Hong Kong},
+  doi       = {10.1145/3862322.3877461}
+}</pre>
+  </section>
+
+  <section id="acknowledgments" class="text">
+    <h2>Acknowledgments</h2>
+    <p>The authors acknowledge the Ministry of Education, Government of India; the Department of Information Technology, Dr. B.R. Ambedkar NIT Jalandhar; and the Department of Radiology, Northwestern University, for academic and institutional facilities.</p>
+  </section>
+  </article>
+  </main>
+
+  <footer>
+    <p><a href="https://bagcilab.com/">Machine and Hybrid Intelligence Lab</a>, Northwestern University</p>
+    <p>Code and charts are released under the <a href="https://github.com/NUBagciLab/continuation-anchoring/blob/main/LICENSE">MIT License</a>. The WSDM logo belongs to the conference.</p>
+  </footer>
+</div>
+<div id="tip" role="status"></div>
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  function show(row) {
+    tip.innerHTML = row.dataset.tip; tip.style.display = 'block';
+    var r = row.getBoundingClientRect(), w = tip.offsetWidth, x = r.left + r.width / 2 - w / 2;
+    tip.style.left = Math.max(8, Math.min(x, document.documentElement.clientWidth - w - 8)) + window.scrollX + 'px';
+    var above = r.top - tip.offsetHeight - 6;
+    tip.style.top = (above > 4 ? above : r.bottom + 6) + window.scrollY + 'px';
+  }
+  function hide() { tip.style.display = 'none'; }
+  document.querySelectorAll('.row[data-tip]').forEach(function (row) {
+    row.addEventListener('pointerenter', function () { show(row); }); row.addEventListener('pointerleave', hide);
+    row.addEventListener('focus', function () { show(row); }); row.addEventListener('blur', hide);
+  });
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    navigator.clipboard.writeText(document.getElementById('bib').textContent).then(function () {
+      copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1600);
+    });
+  });
+})();
+</script>
+</body>
+</html>
