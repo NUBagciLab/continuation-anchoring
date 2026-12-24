@@ -140,9 +140,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; background: #fff; padding: 8px 12px; z-index: 5; }
 
-.nav { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-top: 26px; font-size: 16px; font-weight: 400; }
+.nav { display: flex; gap: 26px; padding-top: 26px; font-size: 16px; font-weight: 400; }
 .nav a { color: var(--text); white-space: nowrap; } .nav a:hover { color: var(--accent); text-decoration: none; }
-.nav div { display: flex; gap: 26px; }
 
 header.paper { padding: 76px 0 0; }
 .venue { display: flex; align-items: center; gap: 18px; margin: 0 0 30px; color: var(--muted); font-size: 16px; font-weight: 400; }
@@ -222,7 +221,7 @@ footer p { margin: 0 0 6px; max-width: 58em; }
 
 @media (max-width: 720px) {
   body { font-size: 16.5px; } .wrap { padding: 0 20px; }
-  .nav div a:not(:last-child) { display: none; }
+  .nav { justify-content: space-between; gap: 10px; font-size: 15px; }
   header.paper { padding-top: 46px; } .venue { margin-bottom: 24px; font-size: 15px; }
   h1 { font-size: 37px; } h1 span { font-size: 22px; }
   .authors { font-size: 18px; } .authors span { display: block; margin-bottom: 4px; }
@@ -239,8 +238,7 @@ footer p { margin: 0 0 6px; max-width: 58em; }
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <nav class="nav" aria-label="Sections">
-    <a href="#main">Continuation Anchoring</a>
-    <div><a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#data">Data</a><a href="#citation">Citation</a><a href="https://github.com/NUBagciLab/continuation-anchoring">GitHub</a></div>
+    <a href="#abstract">Abstract</a><a href="#results">Results</a><a href="#data">Data</a><a href="#citation">Citation</a><a href="https://github.com/NUBagciLab/continuation-anchoring">GitHub</a>
   </nav>
 
   <main id="main">
