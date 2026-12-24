@@ -1,0 +1,6 @@
+# Running the models. First install PyTorch for your GPU, as in docs/experiments.md (the paper used 2.6.0+cu124).
+transformers==4.57.1
+accelerate==1.15.0
+huggingface-hub==0.36.2
+torchvision==0.21.0
+safetensors==0.8.0

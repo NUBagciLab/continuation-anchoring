@@ -1,0 +1,8 @@
+{
+  "trace_instruction": "Work it out step by step. First list the value you read for every period shown in the chart, one per line, in the form <period>: <value>%. Then do the calculation or comparison. End with a final line in the form Answer: <answer>. For a numeric answer, give a number without units on that line. For a period answer, copy the period label shown in the chart.",
+  "user_continuation_template": "{trace_prompt}\n\nHere is the beginning of a response. Continue it to the final answer.\n\n{prefix}",
+  "placements": ["assistant", "user"],
+  "max_new_tokens": {"trace": 384, "continuation": 320},
+  "bootstrap_samples": 1000,
+  "selection_seed": 20261019
+}

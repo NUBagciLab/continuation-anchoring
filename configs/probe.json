@@ -1,0 +1,41 @@
+{
+  "conditions": [
+    "own_continue",
+    "other_continue",
+    "own_restart",
+    "other_restart",
+    "user_neutral",
+    "cue_generic",
+    "cue_targeted",
+    "table_continue",
+    "table_user",
+    "noevidence_continue"
+  ],
+  "phrase_conditions": [
+    "wait_inline",
+    "think_inline"
+  ],
+  "positions": {
+    "value": "Mean of the hidden states at the last digit of each edited period's value in the draft (the same text in every condition).",
+    "end": "The last prompt token: the next token is the model's first generated token."
+  },
+  "labels": {
+    "contradicted": "The draft's values belong to the other chart of the family (the target).",
+    "draft_view": "Which chart's values the draft carries (text only).",
+    "image_view": "Which chart is shown (image only).",
+    "random": "Two of each family's four items, picked at random (chance reference)."
+  },
+  "folds": 5,
+  "ridge_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "bootstrap_samples": 1000,
+  "batch_check_items": 4,
+  "batch_check_min_cosine": 0.98,
+  "seed": 20261107
+}

@@ -1,0 +1,16 @@
+# Model outputs, environments and caches
+/runs/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc

@@ -1,0 +1,86 @@
+{
+  "vectors": {
+    "A": "Contradiction: mean(contradicted) - mean(supported), own_continue, last prompt token.",
+    "B": "Fixed minus failed: within-family mean of h(fixed) - h(failed) over contradicted own_continue drafts; only if a fixed-versus-failed classifier works.",
+    "C": "Wait: mean(h after 'Wait,') - mean(h after 'Next,') on the same drafts, last token of the phrase.",
+    "C_perp_A": "C with its component along A removed, rescaled to the norm of C.",
+    "next": "Neutral phrase: mean(h after 'Next,') - mean(h own_continue), rescaled to the norm of C.",
+    "random": "Isotropic random directions at the norm of C."
+  },
+  "conditions": [
+    "own_continue",
+    "user_neutral"
+  ],
+  "phrase_conditions": [
+    "wait_inline",
+    "next_inline"
+  ],
+  "texts": {
+    "wait": "Wait,",
+    "next": "Next,"
+  },
+  "folds": 5,
+  "dev_folds": [
+    0,
+    1
+  ],
+  "test_families": 200,
+  "depths": [
+    0.33,
+    0.5,
+    0.67,
+    0.83
+  ],
+  "sweep": {
+    "families": 25,
+    "vectors": [
+      "A",
+      "C"
+    ],
+    "modes": {
+      "last": [
+        2,
+        4,
+        8
+      ],
+      "persistent": [
+        0.5,
+        1,
+        2
+      ]
+    },
+    "min_parsed": 0.9
+  },
+  "test_controls": [
+    "C_perp_A",
+    "minus_C",
+    "next",
+    "random_0",
+    "random_1"
+  ],
+  "vector_B": {
+    "min_auroc_ci_low": 0.55,
+    "min_pairs": 20
+  },
+  "ablation": {
+    "conditions": [
+      "own_continue",
+      "user_neutral"
+    ],
+    "states": "every decoder layer output except the last",
+    "subspace": "A at the last prompt token and A at the edited values, orthonormalized, estimated in the same condition"
+  },
+  "ridge_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "batch_check_items": 4,
+  "batch_check_min_cosine": 0.98,
+  "max_new_tokens": 320,
+  "bootstrap_samples": 1000,
+  "seed": 20261108
+}

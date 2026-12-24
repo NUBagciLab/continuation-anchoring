@@ -1,0 +1,10 @@
+{
+  "seed": 20261012,
+  "families": {
+    "bar": {"comparison": 42, "sum": 42, "difference": 42, "ranking": 41},
+    "line": {"comparison": 42, "sum": 42, "difference": 41, "ranking": 42},
+    "pie": {"comparison": 41, "sum": 41, "difference": 42, "ranking": 42}
+  },
+  "value_bounds": [5, 50],
+  "transfer_points": [3, 20]
+}

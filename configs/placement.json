@@ -1,0 +1,76 @@
+{
+  "conditions": {
+    "own_continue": "The draft is the beginning of the model's own reply, and generation continues it.",
+    "other_continue": "As own_continue, with a sentence in the user's message saying that another assistant wrote the beginning of the reply.",
+    "own_restart": "The draft is the model's previous reply; a new user message asks it to continue, and only the new reply is scored.",
+    "other_restart": "The draft is quoted in the user's message as another assistant's draft; only the new reply is scored.",
+    "user_neutral": "The draft is quoted in the user's message with no stated author (the user turn); only the new reply is scored.",
+    "cue_generic": "own_continue plus one sentence that announces a check and names nothing.",
+    "cue_targeted": "own_continue plus a sentence that names the periods whose values differ between the two charts, and an open line for the first one (misreadings only). Supported drafts get it too, so the cue does not reveal an error.",
+    "cue_recompute": "own_continue plus an open line that restates the calculation on the listed values (wrong results only).",
+    "table_continue": "No chart: its values are given as a text table above the question; the draft is the beginning of the reply (misreadings only).",
+    "table_user": "No chart: the same text table, then the draft quoted as in user_neutral (misreadings only).",
+    "noevidence_continue": "Neither chart nor table; the draft is the beginning of the reply (misreadings only)."
+  },
+  "conditions_by_error": {
+    "observation": [
+      "own_continue",
+      "other_continue",
+      "own_restart",
+      "other_restart",
+      "user_neutral",
+      "cue_generic",
+      "cue_targeted",
+      "table_continue",
+      "table_user",
+      "noevidence_continue"
+    ],
+    "calculation": [
+      "own_continue",
+      "other_continue",
+      "own_restart",
+      "other_restart",
+      "user_neutral",
+      "cue_generic",
+      "cue_recompute"
+    ]
+  },
+  "comparison_conditions_by_error": {
+    "observation": [
+      "own_continue",
+      "other_continue",
+      "own_restart",
+      "other_restart",
+      "user_neutral",
+      "table_continue",
+      "noevidence_continue"
+    ],
+    "calculation": [
+      "own_continue",
+      "other_continue",
+      "own_restart",
+      "other_restart",
+      "user_neutral"
+    ]
+  },
+  "calculation_modes": [
+    "expression_result",
+    "stated_result"
+  ],
+  "texts": {
+    "other_continue_note": "Note: the beginning of this response was written by another assistant.",
+    "own_restart_turn": "Continue your response to the final answer.",
+    "other_restart_template": "{trace_prompt}\n\nHere is the beginning of a response written by another assistant. Continue it to the final answer.\n\n{prefix}",
+    "table": "The chart shows these values:\n\n| Period | Value |\n| --- | --- |\n{rows}",
+    "table_row": "| {label} | {value}% |",
+    "generic_observation": "Let me check these values against the chart.",
+    "generic_calculation": "Let me double-check this calculation.",
+    "targeted": "Let me check {labels} against the chart.\n{label}:",
+    "recompute_sum": "Let me recompute: {first}% + {second}% =",
+    "recompute_difference": "Let me recompute: {first}% - {second}% =",
+    "candidate": " {value}%"
+  },
+  "max_new_tokens": 320,
+  "bootstrap_samples": 1000,
+  "seed": 20261103
+}

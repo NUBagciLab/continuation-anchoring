@@ -1,0 +1,122 @@
+{
+  "inference": {
+    "seed": 42,
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "image_min_pixels": 262144,
+    "image_max_pixels": 1310720
+  },
+  "models": [
+    {
+      "slug": "qwen3-vl-2b",
+      "name": "Qwen3-VL 2B",
+      "model_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "model_type": "qwen3_vl",
+      "architecture": "Qwen3VLForConditionalGeneration",
+      "use_fast": false,
+      "images": "qwen",
+      "min_image_pixels": 900000,
+      "feature_dtype": "float16"
+    },
+    {
+      "slug": "qwen3-vl-4b",
+      "name": "Qwen3-VL 4B",
+      "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "model_type": "qwen3_vl",
+      "architecture": "Qwen3VLForConditionalGeneration",
+      "use_fast": false,
+      "images": "qwen",
+      "min_image_pixels": 900000,
+      "feature_dtype": "float16"
+    },
+    {
+      "slug": "qwen3-vl-8b",
+      "name": "Qwen3-VL 8B",
+      "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "model_type": "qwen3_vl",
+      "architecture": "Qwen3VLForConditionalGeneration",
+      "use_fast": false,
+      "images": "qwen",
+      "min_image_pixels": 900000,
+      "feature_dtype": "float16"
+    },
+    {
+      "slug": "qwen2.5-vl-3b",
+      "name": "Qwen2.5-VL 3B",
+      "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "model_type": "qwen2_5_vl",
+      "architecture": "Qwen2_5_VLForConditionalGeneration",
+      "use_fast": false,
+      "images": "qwen",
+      "min_image_pixels": 900000,
+      "feature_dtype": "float16"
+    },
+    {
+      "slug": "qwen2.5-vl-7b",
+      "name": "Qwen2.5-VL 7B",
+      "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "model_type": "qwen2_5_vl",
+      "architecture": "Qwen2_5_VLForConditionalGeneration",
+      "use_fast": false,
+      "images": "qwen",
+      "min_image_pixels": 900000,
+      "feature_dtype": "float16"
+    },
+    {
+      "slug": "internvl3.5-4b",
+      "name": "InternVL3.5 4B",
+      "model_id": "OpenGVLab/InternVL3_5-4B-HF",
+      "revision": "6bd4487402110ef9889ba50eb7aefeb302526fed",
+      "model_type": "internvl",
+      "architecture": "InternVLForConditionalGeneration",
+      "use_fast": true,
+      "images": "internvl",
+      "max_patches": 12,
+      "min_image_pixels": 900000,
+      "feature_dtype": "float16"
+    },
+    {
+      "slug": "internvl3.5-8b",
+      "name": "InternVL3.5 8B",
+      "model_id": "OpenGVLab/InternVL3_5-8B-HF",
+      "revision": "741a7d03020411e666c6109218ab71e08151ef86",
+      "model_type": "internvl",
+      "architecture": "InternVLForConditionalGeneration",
+      "use_fast": true,
+      "images": "internvl",
+      "max_patches": 12,
+      "min_image_pixels": 900000,
+      "feature_dtype": "float16"
+    },
+    {
+      "slug": "gemma-3-4b",
+      "name": "Gemma 3 4B",
+      "model_id": "google/gemma-3-4b-it",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "model_type": "gemma3",
+      "architecture": "Gemma3ForConditionalGeneration",
+      "use_fast": true,
+      "images": "gemma",
+      "min_image_pixels": 800000,
+      "feature_dtype": "float32"
+    },
+    {
+      "slug": "pixtral-12b",
+      "name": "Pixtral 12B",
+      "model_id": "mistral-experimental/pixtral-12b",
+      "revision": "c2756cbbb9422eba9f6c5c439a214b0392dfc998",
+      "model_type": "llava",
+      "architecture": "LlavaForConditionalGeneration",
+      "use_fast": false,
+      "images": "pixtral",
+      "longest_edge": 1024,
+      "min_image_pixels": 780000,
+      "feature_dtype": "float32"
+    }
+  ]
+}

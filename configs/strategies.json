@@ -1,0 +1,31 @@
+{
+  "conditions": {
+    "sample_continue": "The own_continue prompt, k independent samples (contradicted drafts only).",
+    "wait_inline": "own_continue plus an open 'Wait,' right after the draft.",
+    "think_inline": "own_continue plus a sentence that announces more thought and names neither the chart nor a value.",
+    "reflect_wait": "After answering: the draft, the model's greedy own_continue reply, then 'Wait,'.",
+    "reflect_check": "As reflect_wait, with the sentence of cue_generic instead of 'Wait,'."
+  },
+  "reused_conditions": [
+    "own_continue",
+    "cue_generic",
+    "own_restart",
+    "other_restart",
+    "user_neutral"
+  ],
+  "subset_families": 200,
+  "sampling": {
+    "k": 8,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "seed": 20261106
+  },
+  "texts": {
+    "wait": "Wait,",
+    "think": "Let me think this through again."
+  },
+  "max_new_tokens": 320,
+  "bootstrap_samples": 1000,
+  "seed": 20261106
+}
